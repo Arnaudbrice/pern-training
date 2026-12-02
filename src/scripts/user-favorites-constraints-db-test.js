@@ -289,8 +289,8 @@ async function testCascadeProduct() {
     // assert owner is not deleted
     assert.ok(remainingOwner);
     assert.equal(remainingOwner.id, owner.id);
+    //!or better→ assert.equal(remainingOwner.get("id"), owner.id);
 
-    // operations
     await transaction.rollback();
     console.log("✅ Cascade product test passed");
   } catch (err) {

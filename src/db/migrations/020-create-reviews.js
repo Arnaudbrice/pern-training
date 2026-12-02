@@ -54,7 +54,7 @@ module.exports = {
         { transaction },
       );
 
-      //! add composite unique (productId, userId) constraint on productId and userId (to prevent duplicate reviews)
+      //! add composite unique (productId, userId) constraint on productId and userId columns (to prevent duplicate reviews)
 
       await queryInterface.addIndex("Reviews", ["productId", "userId"], {
         name: "reviews_productId_userId_unique",
@@ -62,6 +62,7 @@ module.exports = {
         transaction,
       });
 
+      //! adds check contraint on rating column to ensure rating is between 1 and 5
       await queryInterface.addConstraint("Reviews", {
         fields: ["rating"],
         type: "check",
