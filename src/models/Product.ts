@@ -43,6 +43,11 @@ const Product = sequelize.define<
   price: {
     type: DataTypes.DECIMAL(10, 2),
     allowNull: false,
+    //! application level validation (not database level validation)
+    validate: {
+      min: 0, //0 price min value (free product)
+      isDecimal: true, //price must be a decimal
+    },
   },
   description: {
     type: DataTypes.TEXT,
@@ -52,14 +57,20 @@ const Product = sequelize.define<
     type: DataTypes.INTEGER,
     allowNull: false,
     defaultValue: 0,
+    //! application level validation (not database level validation)
+    validate: {
+      min: 0, //0 stock min value
+      isInt: true, //stock must be an integer
+    },
   },
   weightGrams: {
     type: DataTypes.INTEGER,
     allowNull: false,
-
+    //! application level validation (not database level validation)
     validate: {
       // ! application level validation
       min: 1, //1 gram min weight
+      isInt: true, //weight must be an integer
     },
   },
   userId: {
