@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { sequelize } from "../db/index.js";
 
 import { Product } from "../models/associations.js";
+
+/****************************************
+ * Application level validation (Sequelize Model validation)
+ ****************************************/
 //! application level validation tests for Product model (transaction not needed)
 
 try {
@@ -15,6 +19,7 @@ try {
     description: "27 inch Gaming Monitor",
     stock: 5,
     weightGrams: 4500,
+    //!Product.build() does not automatically sets createdAt and updatedAt fields
     createdAt: new Date(),
     updatedAt: new Date(),
   };
@@ -213,6 +218,8 @@ try {
     () => productZeroWeightGramsBoundary.validate(),
     (error) => {
       assert.equal(error.name, "SequelizeValidationError");
+
+      console.log("error.errors:", error.errors);
       assert.ok(error.errors.some((e) => e.path === "weightGrams"));
       return true;
     },
