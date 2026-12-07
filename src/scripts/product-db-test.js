@@ -111,7 +111,7 @@ try {
   assert.ok(categoryWithProducts);
   assert.equal(categoryWithProducts.products.length, 2);
 
-  // ! Note: Set(1,2)= Set(2,1) => order does not matter
+  // ! Note: Set([1,2])= Set([2,1]) => order does not matter
   assert.deepEqual(
     new Set(categoryWithProducts.products.map((p) => p.id)),
     new Set([product.id, productWithoutStock.id]),

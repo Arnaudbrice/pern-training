@@ -2,6 +2,7 @@
 /**@type {import("sequelize-cli").Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
+    //! managed transaction
     await queryInterface.sequelize.transaction(async (transaction) => {
       await queryInterface.addConstraint("Products", {
         fields: ["price"],
