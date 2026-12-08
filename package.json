@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "migrate": "sequelize-cli db:migrate --config src/db/config.cjs --migrations-path src/db/migrations",
-    "migrate-status": "sequelize-cli db:migrate:status --config src/db/config.cjs --migrations-path src/db/migrations"
+    "migrate-status": "sequelize-cli db:migrate:status --config src/db/config.cjs --migrations-path src/db/migrations",
+    "migrate:undo": "sequelize-cli db:migrate:undo --config src/db/config.cjs --migrations-path src/db/migrations"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
