@@ -15,7 +15,7 @@ type ColumnMetadata = {
   numeric_scale: number | null;
 };
 
-// typescript type for Sequelize attribute metadata
+// typescript type for Sequelize model attribute metadata
 type SequelizeAttributeMeta = {
   tableName: string;
   attributeName: string;
